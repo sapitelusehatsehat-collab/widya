@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffb6d9 0%, #ffa8cc 100%);
+            font-family: 'Arial', sans-serif;
+            padding: 0;
+            margin: 0;
+        }
+
+        .card {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffb6d9 0%, #ffa8cc 100%);
+            border-radius: 0;
+            padding: 60px 30px 80px;
+            text-align: center;
+            box-shadow: none;
+            position: relative;
+            animation: cardAppear 0.8s ease-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+
+
+        .cake-container {
+            position: relative;
+            margin: 0 auto 60px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .plate {
+            width: 280px;
+            height: 30px;
+            background: #e8d5c4;
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cake {
+            position: relative;
+            width: 220px;
+            margin: -15px auto 0;
+        }
+
+        .layer {
+            position: relative;
+            margin: 0 auto;
+            border-radius: 12px;
+            animation: layerSlideDown 1s ease-out backwards;
+        }
+
+        .layer-1 {
+            width: 220px;
+            height: 70px;
+            background: linear-gradient(to bottom, #c49a6c 0%, #a67c52 100%);
+            border-radius: 0 0 12px 12px;
+            animation-delay: 0.5s;
+        }
+
+        .layer-2 {
+            width: 190px;
+            height: 65px;
+            background: linear-gradient(to bottom, #c49a6c 0%, #a67c52 100%);
+            margin-top: -8px;
+            animation-delay: 1s;
+        }
+
+        .layer-3 {
+            width: 160px;
+            height: 60px;
+            background: linear-gradient(to bottom, #c49a6c 0%, #a67c52 100%);
+            border-radius: 12px 12px 0 0;
+            margin-top: -8px;
+            animation-delay: 1.5s;
+        }
+
+        .frosting {
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: #f5f5f5;
+            clip-path: polygon(
+                0% 0%, 8% 60%, 16% 0%, 24% 60%, 32% 0%, 
+                40% 60%, 48% 0%, 56% 60%, 64% 0%, 72% 60%, 
+                80% 0%, 88% 60%, 96% 0%, 100% 0%, 100% 100%, 0% 100%
+            );
+        }
+
+        .candle {
+            position: absolute;
+            top: -75px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 60px;
+            background: linear-gradient(to right, #f5f5f5, #e0e0e0);
+            border-radius: 6px 6px 0 0;
+            animation: candleAppear 0.6s ease-out backwards;
+            animation-delay: 2s;
+            z-index: 10;
+        }
+
+        .wick {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 15px;
+            background: #333;
+        }
+
+        .flame {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 35px;
+            background: linear-gradient(to top, #ffeb3b 0%, #ff9800 50%, #ff5722 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.3s ease-in-out infinite alternate;
+            box-shadow: 0 0 30px #ffeb3b, 0 0 45px #ff9800;
+            filter: blur(0.8px);
+        }
+
+        .message {
+            margin-top: 0;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-out backwards;
+            animation-delay: 2.2s;
+        }
+
+        .message h1 {
+            color: #ffffff;
+            font-size: 42px;
+            font-weight: normal;
+            font-style: italic;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .message p {
+            color: #ffffff;
+            font-size: 28px;
+            font-style: italic;
+            opacity: 0.95;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        .sparkle:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 40%; left: 85%; animation-delay: 0.5s; }
+        .sparkle:nth-child(3) { top: 60%; left: 10%; animation-delay: 1s; }
+        .sparkle:nth-child(4) { top: 80%; left: 90%; animation-delay: 1.5s; }
+        .sparkle:nth-child(5) { top: 30%; left: 50%; animation-delay: 0.8s; }
+        .sparkle:nth-child(6) { top: 70%; left: 60%; animation-delay: 1.2s; }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes layerSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes cakeSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes candleAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-30px) scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+        }
+
+        @keyframes flicker {
+            0% {
+                transform: translateX(-50%) scale(1) translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-50%) scale(1.1) translateY(-3px);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="sparkles">
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+        </div>
+        
+        <div class="download-btn" onclick="downloadCard()"></div>
+        
+        <div class="cake-container">
+            <div class="cake">
+                <div class="layer layer-3">
+                    <div class="frosting"></div>
+                    <div class="candle">
+                        <div class="wick"></div>
+                        <div class="flame"></div>
+                    </div>
+                </div>
+                <div class="layer layer-2">
+                    <div class="frosting"></div>
+                </div>
+                <div class="layer layer-1">
+                    <div class="frosting"></div>
+                </div>
+            </div>
+            <div class="plate"></div>
+        </div>
+        
+        <div class="message">
+            <h1>happy birthday!</h1>
+            <p>bunda</p>
+        </div>
+    </div>
+
+    <script>
+    </script>
+</body>
+</html>
